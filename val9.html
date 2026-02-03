@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will you be my vatentine?💖</title>
+<style>
+  body {
+    margin: 0;
+    background: #ffe6f0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .container {
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: opacity 0.5s ease;
+    z-index: 10;
+  }
+
+  h1 {
+    color: #ff3366;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    margin: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  #yes {
+    background-color: #ff3366;
+    color: white;
+  }
+
+  #no {
+    background-color: #ccc;
+    color: black;
+  }
+
+  .hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #gifContainer {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+  }
+
+  #gifContainer img {
+    width: 300px;
+    border-radius: 20px;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 24px;
+    color: red;
+    animation: floatUp 2s linear forwards;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-200px) scale(1.5); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="container">
+  <h1>Will you be my valentine?💖</h1>
+  <button id="yes">Yes!!! ✅</button>
+  <button id="no">No ❌</button>
+</div>
+
+<div id="gifContainer">
+  <img src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyaHZzY3RnNzJxYXVzd3pxd3h4ajNiM3NoMnM4MDByOXV1bnQ3dGR1dCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/qFmdpUKAFZ6rMobzzu/source.gif" alt="GIF">
+</div>
+
+<script>
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const container = document.getElementById('container');
+const gifContainer = document.getElementById('gifContainer');
+
+// Кнопка "Нет" убегает
+function moveNoButton() {
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+  noBtn.style.position = 'absolute';
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+}
+
+noBtn.addEventListener('mouseover', moveNoButton);
+noBtn.addEventListener('touchstart', moveNoButton);
+
+// Кнопка "Да"
+yesBtn.addEventListener('click', () => {
+  container.classList.add('hidden');
+
+  setTimeout(() => {
+    gifContainer.style.display = 'block';
+
+    // Создаем очень много сердечек: уменьшили интервал до 20 мс
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight;
+
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        if(heart.parentNode) heart.parentNode.removeChild(heart);
+      }, 2000);
+    }, 20); // 10x больше сердечек
+  }, 1000); // 1 секунда задержка
+});
+</script>
+
+</body>
+</html>
